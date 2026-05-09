@@ -42,7 +42,8 @@ Implemented OSPF dynamic routing with HSRP gateway redundancy to provide high av
 - Fixed trunking issue preventing VLAN traffic from crossing switches
 - Corrected wrong default gateway assignment on VLAN hosts
 - Resolved issue where one router was not becoming Active due to priority mismatch
-- Problems (You Might Run Into)
+
+## Problems (You Might Run Into)
 - OSPF neighbors not forming because of subnet mismatch or missing network statements
 - HSRP standby router not taking over due to missing preempt command
 - PCs unable to ping virtual gateway because of VLAN mismatch

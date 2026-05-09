@@ -1,0 +1,33 @@
+enable
+conf t
+hostname Switch-2
+
+vlan 10
+ name IT
+vlan 20
+ name USERS
+
+interface g0/3
+ switchport mode trunk
+ switchport trunk encap dot1q
+ switchport trunk allowed vlan 10,20
+ no shutdown
+
+interface g0/0
+ switchport mode trunk
+ switchport trunk encap dot1q
+ switchport trunk allowed vlan 10,20
+ no shutdown
+
+interface range g0/1
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+
+interface g0/2
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+
+end
+wr

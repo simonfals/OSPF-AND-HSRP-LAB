@@ -1,0 +1,60 @@
+## OSPF + HSRP Redundancy Lab
+
+## Objective
+Implemented OSPF dynamic routing with HSRP gateway redundancy to provide high availability between routers while allowing communication between multiple VLANs across the network.
+
+## VLANs
+- VLAN 10 – IT (10.10.10.0/24)
+- VLAN 20 – USERS (10.20.20.0/24)
+
+## HSRP Virtual Gateways
+- VLAN 10 Gateway – 10.10.10.1
+- VLAN 20 Gateway – 10.20.20.1
+
+## Key Configurations
+- OSPF Area 0 configured between R1, R2, and R3
+- HSRP configured between R1 and R2
+- Router-on-a-Stick (ROAS) using subinterfaces
+- 802.1Q trunking between switches and routers
+- VLAN segmentation between IT and USERS departments
+- Redundant WAN links between routers
+- Switch trunk links carrying VLAN 10 and VLAN 20 traffic
+
+## Verification
+- Successful OSPF neighbor adjacency formation
+- Successful failover between HSRP active and standby routers
+- Successful inter-VLAN communication
+- End devices able to ping HSRP virtual gateways
+- Traffic successfully rerouted after WAN link failure
+- End devices maintained connectivity during HSRP failover
+
+## Outcome
+- The network successfully provided:
+- Dynamic routing through OSPF
+- Gateway redundancy using HSRP
+- Inter-VLAN communication
+- Fault tolerance during router or link failures
+- Consistent default gateway access for end devices
+
+## Troubleshooting
+- Fixed OSPF adjacency issue caused by incorrect network statements
+- Resolved HSRP failover issue by configuring preempt correctly
+- Fixed trunking issue preventing VLAN traffic from crossing switches
+- Corrected wrong default gateway assignment on VLAN hosts
+- Resolved issue where one router was not becoming Active due to priority mismatch
+- Problems (You Might Run Into)
+- OSPF neighbors not forming because of subnet mismatch or missing network statements
+- HSRP standby router not taking over due to missing preempt command
+- PCs unable to ping virtual gateway because of VLAN mismatch
+- Trunk ports not allowing all VLANs
+- Wrong default gateway configured on end devices
+- Missing encapsulation dot1Q configuration on router subinterfaces
+- Forgetting to advertise VLAN networks into OSPF
+
+## Notes
+- The DHCP default-router should always be the HSRP virtual IP address
+- HSRP allows hosts to continue using the same gateway even if a router fails
+- OSPF automatically recalculates routes if a path goes down
+- Redundancy is critical in enterprise environments to minimize downtime
+- Dynamic routing protocols make large networks easier to manage
+- Troubleshooting is one of the most important networking skills because there is almost always a way to restore connectivity

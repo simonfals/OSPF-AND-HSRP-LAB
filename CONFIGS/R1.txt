@@ -1,0 +1,56 @@
+enable
+conf t
+hostname R1
+
+ip dhcp pool vlan10_IT
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns 8.8.8.8
+
+ip dhcp pool vlan20_USERS
+ network 10.20.20.0 255.255.255.0
+ default-router 10.20.20.1
+ dns 8.8.8.8
+
+ip dhcp excluded-address 10.10.10.1 10.10.10.10
+ip dhcp excluded-address 10.20.20.1 10.20.20.10
+
+exit
+
+interface g0/1
+ ip address 10.1.1.1 255.255.255.0
+ no shutdown
+
+interface g0/0
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+
+interface g0/2
+ no shutdown
+
+interface g0/2.10
+ encapsulation dot1Q 10
+ ip address 10.10.10.2 255.255.255.0
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+
+interface g0/2.20
+ encapsulation dot1Q 20
+ ip address 10.20.20.2 255.255.255.0
+ standby 20 ip 10.20.20.1
+ standby 20 priority 110
+ standby 20 preempt
+
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.0.0.255 area 0
+ network 10.1.1.0 0.0.0.255 area 0
+ network 10.10.10.0 0.0.0.255 area 0
+ network 20.20.20.0 0.0.0.255 area 0
+ passive-interface g0/2.10
+ passive-interface g0/2.20
+
+
+end
+wr
